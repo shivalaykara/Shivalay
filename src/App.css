@@ -1,0 +1,387 @@
+.app-shell {
+  display: flex;
+  min-height: 100svh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0 8px 20px;
+}
+
+.sidebar-section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  opacity: 0.6;
+  padding: 16px 12px 6px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.sidebar-item:hover {
+  background: var(--accent-bg);
+}
+
+.sidebar-item.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-item .badge {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.list-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.list-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.add-list-btn {
+  margin-top: auto;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.add-list-btn:hover {
+  background: var(--accent-bg);
+}
+
+.new-list-form {
+  padding: 4px 12px;
+}
+
+.new-list-form input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+/* Main panel */
+.main-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 40px;
+  max-width: 720px;
+}
+
+.main-header {
+  margin-bottom: 20px;
+}
+
+.add-task-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.add-task-plus {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.add-task-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-h);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  padding: 40px 0;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--accent);
+}
+
+.task-checkbox.checked {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.check-mark {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.recur-mark {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  color: var(--text-h);
+  word-break: break-word;
+}
+
+.task-row.completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.due-chip {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.due-chip.overdue {
+  background: rgba(225, 112, 85, 0.15);
+  color: #e17055;
+}
+
+.tag-chip {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tag-chip.removable {
+  cursor: pointer;
+}
+
+.completed-section {
+  margin-top: 12px;
+}
+
+.completed-toggle {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+/* Task detail panel */
+.task-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.task-detail-panel {
+  width: 380px;
+  max-width: 100%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-detail-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.task-detail-title {
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-h);
+  outline: none;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-detail-notes {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  padding: 8px 10px;
+  min-height: 70px;
+  resize: vertical;
+  outline: none;
+}
+
+.task-detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-detail-field label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+.task-detail-field select,
+.task-detail-field input[type='date'] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.tag-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tag-input-form input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text-h);
+  width: 90px;
+}
+
+.delete-task-btn {
+  margin-top: auto;
+  border: 1px solid rgba(225, 112, 85, 0.4);
+  background: transparent;
+  color: #e17055;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.delete-task-btn:hover {
+  background: rgba(225, 112, 85, 0.1);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .sidebar-section-label {
+    display: none;
+  }
+  .main-panel {
+    padding: 20px;
+    max-width: 100%;
+  }
+}
